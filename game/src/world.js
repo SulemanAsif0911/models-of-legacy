@@ -280,8 +280,9 @@ function buildCity(scene) {
   const wx = 8, wz = 104, wy = gh(wx, wz);
   const well = new THREE.Group(); well.position.set(wx, wy, wz);
   well.add(cyl(1.5, 1.7, 1.5, MAT.stoneDark, 0, 0.75, 0, 12));
-  well.add(new THREE.Mesh(new THREE.CircleGeometry(1.35, 14).rotateX(-Math.PI / 2), MAT.water));
-  well.children[1].position.y = 1.35;
+  const wellWater = new THREE.Mesh(new THREE.CircleGeometry(1.35, 14).rotateX(-Math.PI / 2), MAT.water);
+  wellWater.position.y = 1.35;
+  well.add(wellWater);
   for (const s of [-1, 1]) well.add(box(0.16, 2.4, 0.16, MAT.wood, s * 1.3, 1.9, 0));
   well.add(box(2.9, 0.14, 0.14, MAT.wood, 0, 3.0, 0));
   g.add(well);
@@ -446,7 +447,9 @@ function buildWilderness(scene) {
   for (let i = -1; i <= 1; i++) cs.add(box(7, 3.4, 4, MAT.plaster, i * 9, 1.7, -S / 2 + 5, 0, true));
   // well in the courtyard
   cs.add(cyl(1.2, 1.4, 1.2, MAT.stoneDark, 6, 0.6, 4, 10));
-  cs.add(new THREE.Mesh(new THREE.CircleGeometry(1.05, 12).rotateX(-Math.PI / 2), MAT.water)).position.y = 1.1;
+  const csWater = new THREE.Mesh(new THREE.CircleGeometry(1.05, 12).rotateX(-Math.PI / 2), MAT.water);
+  csWater.position.y = 1.1;
+  cs.add(csWater);
   scene.add(cs);
   anchors.caravanserai = { x: cx + 20, z: cz };
   landmarks.push({ id: 'Caravanserai of Rāshid ✦', x: cx, z: cz, kind: 'caravanserai', fiction: true });

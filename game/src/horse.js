@@ -231,8 +231,9 @@ export class Horse {
     this.root.position.y = this.pos.y + bob;
     this.neck.rotation.z = Math.sin(p + 0.4) * 0.09 * Math.min(1, amp * 1.5) + (this.calm < 35 ? 0.12 : 0);
     this.tail.rotation.z = Math.sin(this.animT * 1.5) * 0.16 + 0.1;
-    // ear/temper cues
+    // temper cues: a tired horse carries its head low, a frightened one high
     if (this.fatigue > 60) this.neck.rotation.z += 0.1;
+    if (this.calm < 35) this.neck.rotation.z -= 0.12;
   }
 
   // hoof dust emission point for the particle system

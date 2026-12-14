@@ -76,7 +76,7 @@ cd game && npm test
 ```
 
 - `test/sim.mjs` — **68 checks**: terrain continuity, world build, movement, collision refusal, sprint stamina, NPC scheduling and ground contact, combat numbers, armour absorption, horse gaits/fatigue, the lighting curve (no discontinuities), weather interpolation, quest branching, reputation, skill caps, save/load, and a 3,600-frame stability run with zero NaN.
-- `test/dom.mjs` — **27 checks** against a DOM shim: every HUD field, all four panels, dialogue option clicks applying consequences, map rendering, codex flags.
+- `test/dom.mjs` — **34 checks** against a DOM shim: every HUD field, all four panels, dialogue option clicks applying consequences, map rendering, codex flags, and a scripted run of the opening sequence (M1 → ledger → the second column → triage → M2).
 
 Both suites must pass before a build is called playable.
 

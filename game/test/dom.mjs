@@ -20,9 +20,9 @@ class El {
   get innerHTML() { return this._html; }
   set textContent(v) { this._text = String(v); }
   get textContent() { return this._text; }
-  appendChild(c) { this.children.push(c); return c; }
-  remove() { this._removed = true; }
-  removeChild(c) { this.children = this.children.filter((x) => x !== c); }
+  appendChild(c) { c.parent = this; this.children.push(c); return c; }
+  remove() { this._removed = true; this.parent?.removeChild(this); }   // must detach, like the real DOM
+  removeChild(c) { this.children = this.children.filter((x) => x !== c); if (c) c.parent = null; }
   get firstChild() { return this.children[0]; }
   querySelector() { return new El('button'); }
   addEventListener() {}
@@ -148,6 +148,26 @@ ok(!deathErr, 'death screen builds', deathErr?.message || '');
 Weather.set('dusty', true);
 ui.update(1 / 60, fakePlayer, []);
 ok(ui.el.weather.textContent.length > 0, 'weather label renders', ui.el.weather.textContent);
+
+// ---- the full opening path: M1 -> ledger -> reveal -> triage -> M2
+console.log('  -- opening sequence --');
+State.quests = {}; State.flags = {}; State.codex = [];
+const talk = (id) => Q.dialogueFor(id, { npc: { name: id } });
+const choose = (node, pred) => { const o = node.options.find(pred); if (!o) throw new Error('no option matching'); o.run?.(); };
+let n;
+choose(talk('abu'), (o) => o.hint === 'Defer');           // take the ledger
+ok(State.quests.m1?.state === 'active', 'M1 opens from Abū Sulaymān');
+choose(talk('rashid'), (o) => /sealed/i.test(o.label));    // deliver it unopened
+ok(State.flags.m1_delivered, 'ledger delivered');
+choose(talk('abu'), (o) => /look into it/i.test(o.label)); // accept the second column
+ok(State.flags.m1_done, 'M1 closed');
+n = talk('abu');
+ok(/fever is not an enemy/i.test(n.text), 'the next conversation teaches triage, not combat');
+choose(n, (o) => /Show me how/i.test(o.label));
+ok(State.flags.triage_taught && State.quests.m2?.state === 'active', 'triage taught -> M2 opens');
+ok(State.codex.some((c) => c.id === 'triage'), 'triage recorded in the codex');
+choose(talk('yolande'), (o) => o.hint === 'Defer');        // see the patients
+ok(State.flags.m2_yolande, 'M2 progresses at the hospice');
 
 console.log(`\n=== ${checks - failures}/${checks} UI checks passed ===`);
 if (failures) process.exit(1);

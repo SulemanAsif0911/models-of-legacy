@@ -116,6 +116,17 @@ export function dialogueFor(id, ctx) {
             opt('That is not my business.', 'Refuse', () => { advanceQuest('m1', 3); F('m1_done'); rep('reliability', -2, 'You declined a task your master set you.'); }, null),
           ]);
       }
+      // the M1 hand-in is where triage is taught: treatment, not combat (doc 01 §18)
+      if (has('m1_done') && !has('triage_taught')) {
+        return node('Sit. Before you go chasing columns of numbers — hands. A fever is not an enemy, it is a conversation. Cool the body, give it water, and watch the breathing. Three patients are waiting in the back room. Triage them: the loudest is not always the sickest.',
+          [
+            opt('Show me how.', 'Defer', () => {
+              F('triage_taught'); startQuest('m2');
+              addCodex('triage', 'Triage', 'Order of treatment by survivability, not by noise. The physician\u2019s rule in this clinic: the quiet ones die first.', 'Reconstructed');
+            }, null),
+            opt('I know how to set a bone.', 'Clarify', () => { F('triage_taught'); startQuest('m2'); gainSkill('exploration', 'You asserted what you already knew.'); }, null),
+          ]);
+      }
       if (!State.quests.m2) {
         return node('Three patients today. The hospice has more, and no money. Go where the need is loudest, and write down the names of the ones you cannot help.',
           [opt('Which first?', 'Clarify', () => { startQuest('m2'); }, null),

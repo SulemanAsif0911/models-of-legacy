@@ -286,10 +286,7 @@ export class Player {
     const gates = [
       { x: 0, z: C.z1 }, { x: 34, z: C.z0 }, { x: C.x1, z: -64 }, { x: C.x0, z: 26 },
     ];
-    for (const g of gates) {
-      if (Math.hypot(this.pos.x - g.x, this.pos.z - g.z) < 5.2) this.inGate = true;
-    }
-    if (!this.pos._clamped) this.pos._clamped = 0;
+    this.inGate = gates.some((g) => Math.hypot(this.pos.x - g.x, this.pos.z - g.z) < 5.2);
   }
 
   lightLevel() {
