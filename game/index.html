@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 <title>THE AGE OF THE EAGLE — playable build</title>
+<link rel="icon" href="data:," />
 <link rel="stylesheet" href="./src/style.css" />
 </head>
 <body>
@@ -102,9 +103,15 @@
     </div>
   </div>
 
-  <div id="loading">building the world…</div>
+  <div id="loading" class="hidden">building the world…</div>
 </div>
 
+<script>
+  addEventListener('error', function (e) {
+    var n = document.getElementById('load-note');
+    if (n) n.textContent = 'Failed to load: ' + (e.filename || e.message || 'unknown file');
+  }, true);
+</script>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>

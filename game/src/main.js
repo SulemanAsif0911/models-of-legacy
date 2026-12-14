@@ -274,6 +274,7 @@ document.getElementById('btn-play').onclick = () => {
   const btn = document.getElementById('btn-play');
   btn.disabled = true;
   btn.textContent = 'BUILDING…';
+  document.getElementById('loading').classList.remove('hidden');
   setTimeout(() => {
     try {
       build();
@@ -288,6 +289,7 @@ document.getElementById('btn-play').onclick = () => {
       ui.toast('Press J for the journal. Speak to Abū Sulaymān at the clinic.');
     } catch (err) {
       console.error(err);
+      document.getElementById('loading').classList.add('hidden');
       btn.disabled = false;
       btn.textContent = 'ERROR — SEE CONSOLE';
       document.getElementById('load-note').textContent = String(err?.message || err);
