@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<title>THE AGE OF THE EAGLE — playable build</title>
+<link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="view"></canvas>
+
+  <!-- ===== HUD ===== -->
+  <div id="hud" class="hidden">
+    <div id="compass"><div id="compass-strip"></div><div id="compass-needle"></div></div>
+
+    <div id="vitals">
+      <div class="vital">
+        <div class="vital-label">BODY</div>
+        <div class="bar"><div id="bar-health" class="fill health"></div></div>
+      </div>
+      <div class="vital">
+        <div class="vital-label">BREATH</div>
+        <div class="bar"><div id="bar-stam" class="fill stam"></div></div>
+      </div>
+      <div id="wounds"></div>
+    </div>
+
+    <div id="objective">
+      <div id="obj-title"></div>
+      <div id="obj-text"></div>
+    </div>
+
+    <div id="prompt" class="hidden"><kbd>E</kbd><span id="prompt-text"></span></div>
+    <div id="toasts"></div>
+    <div id="skillpop"></div>
+
+    <div id="statusline">
+      <span id="st-time">06:10</span>
+      <span id="st-weather">clear</span>
+      <span id="st-region">Damascus Gate</span>
+      <span id="st-mount" class="hidden">horse</span>
+    </div>
+
+    <div id="attn"><div id="attn-arc"></div><div id="attn-text"></div></div>
+  </div>
+
+  <!-- ===== DIALOGUE ===== -->
+  <div id="dialogue" class="hidden">
+    <div id="dlg-speaker"></div>
+    <div id="dlg-text"></div>
+    <div id="dlg-options"></div>
+  </div>
+
+  <!-- ===== PANELS ===== -->
+  <div id="panel-journal" class="panel hidden">
+    <div class="panel-head"><h2>Journal</h2><span class="close-hint">TAB / J to close</span></div>
+    <div class="panel-cols">
+      <div class="col"><h3>Quests</h3><div id="journal-quests"></div></div>
+      <div class="col"><h3>What they say of you</h3><div id="journal-rep"></div></div>
+    </div>
+  </div>
+
+  <div id="panel-inv" class="panel hidden">
+    <div class="panel-head"><h2>Pack</h2><span class="close-hint">I to close</span></div>
+    <div class="panel-cols">
+      <div class="col"><h3>Carried <span id="inv-weight"></span></h3><div id="inv-list"></div></div>
+      <div class="col">
+        <h3>Worn</h3><div id="inv-equipped"></div>
+        <h3>Skills</h3><div id="inv-skills"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-map" class="panel hidden">
+    <div class="panel-head"><h2>Map of the Levant</h2><span class="close-hint">M to close</span></div>
+    <canvas id="map-canvas" width="880" height="620"></canvas>
+    <div id="map-note">✦ marks invented places. This is a reconstruction, not a survey.</div>
+  </div>
+
+  <div id="panel-codex" class="panel hidden">
+    <div class="panel-head"><h2>Commonplace book</h2><span class="close-hint">C to close</span></div>
+    <div id="codex-list"></div>
+  </div>
+
+  <!-- ===== START / PAUSE ===== -->
+  <div id="start">
+    <div class="start-inner">
+      <h1>THE AGE OF THE EAGLE</h1>
+      <p class="sub">Jerusalem and the Levant, 1187 — a playable build</p>
+      <div class="controls">
+        <div><b>WASD</b> move · <b>Shift</b> sprint · <b>C</b> crouch · <b>Space</b> jump</div>
+        <div><b>Mouse</b> look · <b>Wheel</b> camera distance · <b>Left click</b> attack · <b>Right click</b> block</div>
+        <div><b>Q</b> dodge · <b>F</b> parry · <b>E</b> interact · <b>H</b> mount/dismount</div>
+        <div><b>J</b> journal · <b>I</b> pack · <b>M</b> map · <b>C</b> codex · <b>T</b> wait (advance time)</div>
+        <div><b>F5</b> save · <b>F9</b> load · <b>Esc</b> pause</div>
+      </div>
+      <p class="note">Karim ibn Yūsuf ✦ is invented. Places marked ✦ are invented. Historical
+        figures are never given invented private dialogue.</p>
+      <button id="btn-play">ENTER THE CITY</button>
+      <div id="load-note"></div>
+    </div>
+  </div>
+
+  <div id="loading">building the world…</div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
